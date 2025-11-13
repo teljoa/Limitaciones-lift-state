@@ -1,0 +1,35 @@
+1. ¿Qué problemas surgen al intentar compartir datos entre componentes muy anidados o no
+relacionados mediante props?
+
+    Cuando los componentes están muy anidados, pasar datos mediante props se vuelve incómodo.
+    A este problema se le llama prop drilling: tener que pasar props por muchos niveles intermedios aunque esos componentes no las usen directamente.
+
+2. ¿Existe una forma en React de crear un “espacio común” donde los componentes puedan
+leer o modificar información sin necesidad de props?
+
+    React ofrece una herramienta llamada Context API, que permite crear un “espacio común” donde varios componentes pueden leer y modificar información sin 
+    necesidad de props.
+
+3. ¿Cómo se crea y se utiliza ese mecanismo?
+
+    -Crear un contexto con createContext().
+
+    -Usar un Provider que envuelve los componentes y proporciona los datos.
+
+    -En los componentes que necesiten acceder al contexto, usar el hook useContext(miContexto).
+
+4. ¿Qué ventajas e inconvenientes presenta frente al lifting state up?
+
+    .Ventajas:
+
+        -Evita el prop drilling.
+
+        -Mejora la legibilidad y organización del código.
+
+        -Permite compartir estados globales.
+
+Inconvenientes:
+
+        -Puede dificultar el seguimiento del flujo de datos si se abusa.
+
+        -Hace que todos los componentes consumidores se rendericen cuando cambia el contexto.
